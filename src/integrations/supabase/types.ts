@@ -27,6 +27,7 @@ export type Database = {
           service: string
           tips: number
           tips_payment_method: string | null
+          transaction_type: string | null
           user_id: string
         }
         Insert: {
@@ -41,6 +42,7 @@ export type Database = {
           service: string
           tips?: number
           tips_payment_method?: string | null
+          transaction_type?: string | null
           user_id: string
         }
         Update: {
@@ -55,6 +57,7 @@ export type Database = {
           service?: string
           tips?: number
           tips_payment_method?: string | null
+          transaction_type?: string | null
           user_id?: string
         }
         Relationships: []

@@ -115,8 +115,8 @@ export default function Dashboard() {
       }
 
       // Effective payment method implies where money is.
-      // If Admin took cash -> Money is in Salon -> Acts like Card.
-      const actsLikeCard = !isCash || role === 'admin';
+      // If Admin or another Master took cash -> Money is not with me -> Acts like Card.
+      const actsLikeCard = !isCash || role !== 'me';
 
       // If Master took cash -> Money is with Master.
       // I am responsible for commission to Salon (so Balance decreases like Cash),

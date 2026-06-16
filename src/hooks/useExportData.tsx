@@ -53,7 +53,7 @@ export function useExportData() {
         if (type === 'debt_salon_to_master') return acc + price;
         if (type === 'debt_master_to_salon') return acc - price;
 
-        const actsLikeCard = !isCash || role === 'admin';
+        const actsLikeCard = !isCash || role !== 'me';
         const rate = actsLikeCard ? rateCard : rateCash;
         const tipsPaymentMethod = entry.tips_payment_method || 'cash';
 

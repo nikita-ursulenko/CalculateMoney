@@ -16,6 +16,7 @@ import { useExportData } from '@/hooks/useExportData';
 import { useToast } from '@/hooks/use-toast';
 import { useUserRole } from '@/hooks/useUserRole';
 import { cn } from '@/lib/utils';
+import { calculateTips } from '@/lib/calculateTips';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -142,17 +143,12 @@ export default function Dashboard() {
         : -(price * (1 - rate / 100));
 
       // Tips part
-      const tipsBalance = tipsPaymentMethod === 'cash'
-        ? 0 // Master keeps cash tips
-        : tips * (rateCard / 100); // Salon owes master percentage for card tips
+      const { balance: tipsBalance, income: tipsIncome } = calculateTips(tips, tipsPaymentMethod);
 
       const balanceChange = serviceBalance + tipsBalance;
 
       // Income calculation
       const serviceIncome = price * (rate / 100);
-      const tipsIncome = tipsPaymentMethod === 'cash'
-        ? tips
-        : tips * (rateCard / 100);
 
       const income = serviceIncome + tipsIncome;
 

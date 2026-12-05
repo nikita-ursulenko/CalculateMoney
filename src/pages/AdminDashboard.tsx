@@ -16,6 +16,7 @@ import { useAdminEntries } from '@/hooks/useAdminEntries';
 import { useExportData } from '@/hooks/useExportData';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { calculateTips } from '@/lib/calculateTips';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -124,16 +125,11 @@ export default function AdminDashboard() {
         ? price * (rate / 100)
         : -(price * (1 - rate / 100));
 
-      const tipsBalance = tipsPaymentMethod === 'cash'
-        ? 0
-        : tips * (rateCard / 100);
+      const { balance: tipsBalance, income: tipsIncome } = calculateTips(tips, tipsPaymentMethod);
 
       const balanceChange = serviceBalance + tipsBalance;
 
       const serviceIncome = price * (rate / 100);
-      const tipsIncome = tipsPaymentMethod === 'cash'
-        ? tips
-        : tips * (rateCard / 100);
 
       const income = serviceIncome + tipsIncome;
 

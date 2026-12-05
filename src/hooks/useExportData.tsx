@@ -2,6 +2,7 @@ import html2pdf from 'html2pdf.js';
 import { Entry } from './useEntries';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import { calculateTips } from '@/lib/calculateTips';
 
 interface DailyStats {
   balance: number;
@@ -61,9 +62,7 @@ export function useExportData() {
           ? price * (rate / 100)
           : -(price * (1 - rate / 100));
 
-        const tipsBalance = tipsPaymentMethod === 'cash'
-          ? 0
-          : tips * (rateCard / 100);
+        const tipsBalance = calculateTips(tips, tipsPaymentMethod).balance;
 
         return acc + serviceBalance + tipsBalance;
       }, 0);

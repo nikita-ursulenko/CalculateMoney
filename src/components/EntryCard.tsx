@@ -1,6 +1,7 @@
 import { Trash2, CreditCard, Euro, TriangleAlert, Handshake } from 'lucide-react';
 import { Entry } from '@/hooks/useEntries';
 import { Button } from '@/components/ui/button';
+import { calculateTips } from '@/lib/calculateTips';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -44,9 +45,7 @@ export function EntryCard({ entry, rateCash, rateCard, onDelete, showTips = true
   }
 
   // Calculate Tips Balance
-  if (entry.tips > 0 && entry.tips_payment_method === 'card') {
-    balance += entry.tips * (rateCard / 100);
-  }
+  balance += calculateTips(entry.tips, entry.tips_payment_method).balance;
 
   // If Admin View, invert the balance perspective
   // If Master owes Salon (-), Admin sees (+)
